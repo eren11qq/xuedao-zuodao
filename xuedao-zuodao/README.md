@@ -1,24 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 学到做到（Learn & Do）
 
-## Getting Started
+拒做收藏夹、只逼你「做出来」的 AI 学习工具。
 
-First, run the development server:
+## 这是什么
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+输入你想学的主题（如"AI"），《学到做到》通过 25 分钟番茄钟驱动你完成一个完整闭环：
+
+```
+学一个点 → 亲手做一个交付物 → 交作业 → LLM 按关键要素清单判分 → 沉淀知识卡片 → 进入下一课
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 核心机制
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **注意力强制收敛**：番茄钟 + 顶部时间条，不拖堂、到点交作业
+- **"做到"的验证**：作业必须命中预定义关键要素（如第一课：①角色设定 ②任务描述 ③输出格式），LLM 逐项判定命中/遗漏
+- **内容策略**：固定模板 + LLM 填充；第一课为手工打磨的种子内容，避免 AI 讲错还自信
+- **成长可见**：通过验证后生成知识卡片，存于浏览器本地，形成可回溯的学习轨迹
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 技术栈
+
+- Next.js（React）前后端一体
+- Next.js API Routes 转发 LLM 请求（API key 仅存服务端）
+- 数据：种子课程打包进代码 + 用户进度存 localStorage（无数据库）
+
+## 本地运行
+
+```bash
+npm install
+cp .env.example .env.local   # 填入 LLM_API_KEY；不填 = DEMO 模式，整站无 key 可跑
+npm run dev
+```
+
+打开 http://localhost:3000
+
+## 验证
+
+```bash
+npm run check   # test + lint + build 全绿
+```
+
+## 演示提示
+
+- 首页提供「示例主题一键填充」，90 秒内跑完完整闭环
+- 第一课：写出你的第一条角色提示词——提交后系统现场调用 LLM 执行你的提示词，展示真实效果
+- 无 key 也可完整演示：判分走「无 AI 规则判分」，确定性可复现（前两课预填示范答案直接全命中）
 
 ## 限流部署边界（Rate Limiting Boundary）
 
@@ -32,17 +57,6 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 单实例语义下窗口参数见 `hit(key, windowMs, limit)` 注释。
 
-## Learn More
+## 版本
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+v1.0（2026-08-02 定稿）
