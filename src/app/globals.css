@@ -1,0 +1,137 @@
+/*
+ * 学到做到 · 设计 token（Hermes 桌面端配色）
+ * 冷白蓝纸面 + 纯正宝蓝 #0044FF 单强调色 + 灰蓝分级文字
+ * 页面锁定 light 主题（用户明确要求的 Hermes 白蓝配色）
+ */
+:root {
+  /* 表面层级 */
+  --bg: #f7f9ff; /* 全局背景：极浅冷白蓝 */
+  --surface: #ffffff; /* 输入框 / 浮层：纯白 */
+  --surface-muted: #f2f6ff; /* 侧栏分区：浅蓝灰白 */
+  --surface-hover: #e9effd;
+  --border: #e6ebf7;
+  --border-strong: #d3dcef;
+
+  /* 文字层级（Hermes 灰蓝分级） */
+  --text: #333344; /* 一级：深炭灰蓝 */
+  --text-secondary: #666677; /* 正文说明 / 会话普通：中性灰蓝 */
+  --text-tertiary: #6b6b7c; /* 辅助小字 / 状态（WCAG AA 4.5:1） */
+  --text-faint: #75758a; /* 输入框提示文字（WCAG AA 4.5:1） */
+
+  /* 单强调色：Hermes 纯正宝蓝 */
+  --accent: #0044ff;
+  --accent-hover: #0033d0;
+  --accent-soft: #eaf1ff;
+  --accent-border: #b8ccff;
+  --accent-alpha: rgba(0, 68, 255, 0.14); /* 强调色 alpha 底（边框/分隔线） */
+
+  /* 状态色 */
+  --success: #16a34a;
+  --success-soft: #f0fdf4;
+  --warning: #ea580c;
+  --warning-strong: #c2410c;
+  --warning-soft: #fff7ed;
+  --warning-alpha: rgba(255, 197, 66, 0.12); /* 警示色 alpha 底（琥珀淡底） */
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+
+  /* 圆角与阴影 */
+  --radius-sm: 6px;
+  --radius: 8px;
+  --shadow-pop: 0 8px 24px rgba(51, 51, 68, 0.08);
+
+  /* 布局 */
+  --sidebar-w: 280px;
+  --runner-w: 380px;
+  --header-h: 52px;
+
+  /* 字体 */
+  --font-serif: Georgia, "Songti SC", "Noto Serif SC", "SimSun", serif;
+  /* 无网络自举：next/font 构建期需联网下载 Google Fonts（大陆可能失败），
+     改用系统字体栈兜底（样式仍按 Geist 优先回退，观感几乎一致） */
+  --font-geist-sans: -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "PingFang SC", "Microsoft YaHei", "Noto Sans SC";
+  --font-geist-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono",
+    Consolas, "Liberation Mono";
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  height: 100%;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+body {
+  height: 100dvh;
+  color: var(--text);
+  background: var(--bg);
+  font-family:
+    var(--font-geist-sans), "PingFang SC", "Microsoft YaHei", "Noto Sans SC",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+code,
+pre,
+kbd,
+.time-mono {
+  font-family: var(--font-geist-mono), "SFMono-Regular", Consolas, monospace;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+/* 滚动条：编辑器风格细滚动条 */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
