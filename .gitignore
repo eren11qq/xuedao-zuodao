@@ -59,3 +59,7 @@ AGENTS.md
 # python cache  
 __pycache__/  
 *.pyc  
+ 
+# opennext / cloudflare build output 
+.open-next/ 
+.wrangler/
